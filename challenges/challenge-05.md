@@ -101,6 +101,13 @@ On the **Publish options** step, choose a **publish scope** and **Submit** (pack
 For the lab pick **Individual scope**. After it succeeds, find the agent in Teams under **Apps → Your
 agents** (allow 1–2 min).
 
+> [!NOTE]
+> **Give it a minute, then refresh — don't assume it's broken.** Publishing sets up the Azure Bot Service and
+> the app package in the background, so right after **Submit** the agent may not be listed yet, or may be
+> listed but fail to answer your first message. That's timing, not a failed deployment. Wait **1–2 minutes**,
+> **refresh or fully restart Teams**, open **Apps → Your agents** and send the message again. Only if it still
+> doesn't show up or answer after a few more minutes, use the Troubleshooting table below.
+
 > 📸 **Publish successful — what you'll see:** the confirmation that your agent is now in the
 > **Microsoft 365 Copilot agent store** (*All agents → Your agents*) and in **Teams** (*Apps → Manage
 > your apps*).
@@ -115,7 +122,8 @@ agents** (allow 1–2 min).
 
 Open the agent in Teams and in M365 Copilot; ask it to draft an NDA and to review
 the Acme draft. Confirm grounded, cited answers come back **through its MCP tool** (approve the tool
-call if prompted).
+call if prompted). *(If the very first message gets no answer, wait ~30 seconds and send it again — the bot
+needs a moment to initialize after publishing.)*
 
 > 📸 **Open in Teams / Microsoft 365 Copilot — what you'll see:** once published, the agent's **Publish**
 > dropdown gains the entries **Open in Teams** and **Open in Microsoft 365 Copilot** (plus **Edit display
@@ -136,6 +144,7 @@ same grounded, cited answers you saw in the terminal in Challenges 2 & 4.
 | Symptom | Fix |
 |---------|-----|
 | Publish option missing | Ensure `Microsoft.BotService` is registered and you have rights to create an Azure Bot. |
+| Agent isn't listed under **Apps → Your agents**, or it's listed but doesn't answer your first message right after publishing | Usually **timing** — the Azure Bot Service and the app package finish provisioning in the background (the bot needs ~30 s after install to initialize). Wait **1–2 minutes**, **refresh or fully restart Teams**, then open **Apps → Your agents** and retry. Still nothing after a few more minutes? Confirm the publish finished in the Foundry portal and that the **Azure Bot** exists in your resource group; if direct publish returned a 400, use **Download & customize** and sideload the zip (see Task 3). |
 | **`Azure bot services`** dropdown → **`MissingSubscriptionRegistration` / "subscription is not registered to use namespace 'Microsoft.BotService'"** (409) | The `Microsoft.BotService` provider isn't registered on the **subscription**. The lab's shared deploy hook (`shared-deploy-lab.ps1`) registers it once per subscription before the labs, but if it's still unregistered a **subscription Owner** runs it once (subscription-wide, unblocks all labs): `az provider register --namespace Microsoft.BotService`. In an RG-scoped lab you (RG-Owner) **can't** register it yourself — ask your coach / lab admin. Once it shows `Registered` (~1–2 min), reopen the publish dialog. |
 | Bot responds in Teams but not Copilot | Confirm the app is approved for M365 Copilot and the manifest scopes include it. |
 
