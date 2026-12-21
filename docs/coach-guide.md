@@ -82,7 +82,7 @@ team is 20+ min behind at a checkpoint, hand them a hint (below) rather than let
 
 | Where | Do this |
 |-------|---------|
-| **Ch1** (~10:30) | Hold the gate: nobody moves on without a green `smoke_test.py`. Reach for the fallbacks early — `seed_corpus.py --local`, a coach-provided sandbox — rather than debugging a tenant. |
+| **Ch1** (~10:30) | Hold the gate: nobody moves on without a green `smoke_test.py`. Reach for the fallbacks early — `seed_corpus.py --local`, or a pre-provisioned subscription (§2) — rather than debugging a tenant. |
 | **Ch3** (~12:30) | Run Tasks 1–2, 4 and 6 (tracing → scorecard → gate). Skip the portal rubric build (Task 3 — Task 4 runs the same rubric from code) and the optional "Existing traces" run, and **demo the Task 5 bake-off on the shared screen** so every team still sees it. |
 | **Ch4 → Ch5** | Don't skip Ch4 Task 4: Ch5 publishes the portal agent that Task 4 · Part B creates. Protect that time by trimming Ch3 as above. |
 
